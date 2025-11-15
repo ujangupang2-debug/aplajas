@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Earn Rewards</title>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    #video {
+      width: 100%;
+      height: 220px;
+      background: #000;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 15px 20px;
+      font-size: 18px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Nonton Iklan untuk Mendapatkan Poin</h2>
+
+<div id="video">
+  <iframe width="100%" height="220" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" frameborder="0" allowfullscreen></iframe>
+</div>
+
+<button onclick="claim()">Selesai</button>
+
+<script>
+function getQuery(k) {
+  return new URLSearchParams(window.location.search).get(k);
+}
+
+async function claim() {
+  let uid = getQuery("uid");
+  let token = getQuery("tk");
+
+  // Ganti ini ke URL webhook kamu
+  let webhook = "https://webhook.site/<YOUR-ID-HERE>";
+
+  await fetch(webhook, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ uid, token })
+  });
+
+  alert("Reward dikirim!");
+}
+</script>
+
+</body>
+</html>
